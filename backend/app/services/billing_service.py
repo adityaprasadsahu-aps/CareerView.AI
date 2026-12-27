@@ -4,6 +4,7 @@ from typing import Literal
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.models.billing import BillingAccount
 from app.models.user import User
 
@@ -19,7 +20,11 @@ Feature = Literal["interview", "resume"]
 @dataclass(frozen=True)
 class UsageReservation:
     feature: Feature
-    source: Literal["free", "paid"]
+    source: Literal["free", "paid", "admin"]
+
+
+def is_admin_user_id(user_id: int) -> bool:
+    return settings.ADMIN_USER_ID > 0 and user_id == settings.ADMIN_USER_ID
 
 
 def get_or_create_billing_account(db: Session, user_id: int) -> BillingAccount:
@@ -37,12 +42,17 @@ def get_or_create_billing_account(db: Session, user_id: int) -> BillingAccount:
     return account
 
 
-def serialize_usage(account: BillingAccount, checkout_enabled: bool) -> dict:
+def serialize_usage(
+    account: BillingAccount,
+    checkout_enabled: bool,
+    is_admin: bool = False,
+) -> dict:
     return {
         "free_uses_remaining": max(0, FREE_USES - account.free_uses_used),
         "interview_credits": account.interview_credits,
         "resume_credits": account.resume_credits,
         "checkout_enabled": checkout_enabled,
+        "is_admin": is_admin,
         "price_inr": PRICE_INR,
         "bundle": {
             "interviews": INTERVIEW_CREDITS_PER_PURCHASE,
@@ -52,6 +62,9 @@ def serialize_usage(account: BillingAccount, checkout_enabled: bool) -> dict:
 
 
 def reserve_usage(db: Session, user_id: int, feature: Feature) -> UsageReservation:
+    if is_admin_user_id(user_id):
+        return UsageReservation(feature=feature, source="admin")
+
     account = get_or_create_billing_account(db, user_id)
     if account.free_uses_used < FREE_USES:
         account.free_uses_used += 1
@@ -76,6 +89,9 @@ def reserve_usage(db: Session, user_id: int, feature: Feature) -> UsageReservati
 
 def refund_usage(db: Session, user_id: int, reservation: UsageReservation) -> None:
     db.rollback()
+    if reservation.source == "admin":
+        return
+
     account = get_or_create_billing_account(db, user_id)
     if reservation.source == "free":
         account.free_uses_used = max(0, account.free_uses_used - 1)

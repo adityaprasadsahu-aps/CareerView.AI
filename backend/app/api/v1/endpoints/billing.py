@@ -22,6 +22,7 @@ from app.services.billing_service import (
     PRICE_PAISE,
     RESUME_CREDITS_PER_PURCHASE,
     get_or_create_billing_account,
+    is_admin_user_id,
     serialize_usage,
 )
 
@@ -132,6 +133,7 @@ def get_usage(
             settings.RAZORPAY_KEY_ID.strip()
             and settings.RAZORPAY_KEY_SECRET.strip()
         ),
+        is_admin=is_admin_user_id(current_user.id),
     )
 
 
@@ -297,13 +299,23 @@ def verify_payment(
         _grant_order_credits(db, order, payload.razorpay_payment_id)
         account = get_or_create_billing_account(db, current_user.id)
         db.commit()
-        return {"status": "paid", "usage": serialize_usage(account, True)}
+        return {
+            "status": "paid",
+            "usage": serialize_usage(
+                account, True, is_admin=is_admin_user_id(current_user.id)
+            ),
+        }
 
     if settings.RAZORPAY_MOCK_MODE:
         _grant_order_credits(db, order, payload.razorpay_payment_id)
         account = get_or_create_billing_account(db, current_user.id)
         db.commit()
-        return {"status": "paid", "usage": serialize_usage(account, True)}
+        return {
+            "status": "paid",
+            "usage": serialize_usage(
+                account, True, is_admin=is_admin_user_id(current_user.id)
+            ),
+        }
 
     payment = _provider_request(
         "GET",
@@ -338,4 +350,9 @@ def verify_payment(
     _grant_order_credits(db, order, payload.razorpay_payment_id)
     account = get_or_create_billing_account(db, current_user.id)
     db.commit()
-    return {"status": "paid", "usage": serialize_usage(account, True)}
+    return {
+        "status": "paid",
+        "usage": serialize_usage(
+            account, True, is_admin=is_admin_user_id(current_user.id)
+        ),
+    }

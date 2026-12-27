@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     GOOGLE_CLIENT_ID: str = ""
     CORS_ORIGINS: str = ""
+    ADMIN_USER_ID: int = 0
 
     # Razorpay payments
     RAZORPAY_KEY_ID: str = ""

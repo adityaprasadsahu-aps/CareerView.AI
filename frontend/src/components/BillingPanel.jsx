@@ -109,28 +109,36 @@ const BillingPanel = () => {
                 <p style={{ color: 'var(--text-muted)' }}>Loading your credits...</p>
             ) : usage ? (
                 <>
-                    <p style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
-                        {usage.free_uses_remaining} shared free use{usage.free_uses_remaining === 1 ? '' : 's'} remaining
-                        {' · '}{usage.interview_credits} interview credits
-                        {' · '}{usage.resume_credits} resume analysis credits
-                    </p>
-                    <p style={{ color: 'var(--text-muted)', marginTop: '8px', lineHeight: 1.7 }}>
-                        One-time package: {usage.bundle.interviews} interviews + {usage.bundle.resume_analyses} resume analyses for ₹{usage.price_inr}.
-                    </p>
-                    {usage.checkout_enabled ? (
-                        <button
-                            type="button"
-                            onClick={handlePurchase}
-                            disabled={checkingOut}
-                            className="pill-button"
-                            style={{ marginTop: '16px' }}
-                        >
-                            {checkingOut ? 'OPENING CHECKOUT...' : `BUY PACKAGE · ₹${usage.price_inr}`}
-                        </button>
-                    ) : (
-                        <p role="status" style={{ color: 'var(--text-muted)', marginTop: '16px' }}>
-                            Payments are not configured yet. Add the Razorpay credentials on the backend to enable checkout.
+                    {usage.is_admin ? (
+                        <p style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
+                            Admin account · Unlimited interviews · Unlimited resume analyses
                         </p>
+                    ) : (
+                        <>
+                            <p style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
+                                {usage.free_uses_remaining} shared free use{usage.free_uses_remaining === 1 ? '' : 's'} remaining
+                                {' · '}{usage.interview_credits} interview credits
+                                {' · '}{usage.resume_credits} resume analysis credits
+                            </p>
+                            <p style={{ color: 'var(--text-muted)', marginTop: '8px', lineHeight: 1.7 }}>
+                                One-time package: {usage.bundle.interviews} interviews + {usage.bundle.resume_analyses} resume analyses for ₹{usage.price_inr}.
+                            </p>
+                            {usage.checkout_enabled ? (
+                                <button
+                                    type="button"
+                                    onClick={handlePurchase}
+                                    disabled={checkingOut}
+                                    className="pill-button"
+                                    style={{ marginTop: '16px' }}
+                                >
+                                    {checkingOut ? 'OPENING CHECKOUT...' : `BUY PACKAGE · ₹${usage.price_inr}`}
+                                </button>
+                            ) : (
+                                <p role="status" style={{ color: 'var(--text-muted)', marginTop: '16px' }}>
+                                    Payments are not configured yet. Add the Razorpay credentials on the backend to enable checkout.
+                                </p>
+                            )}
+                        </>
                     )}
                 </>
             ) : null}

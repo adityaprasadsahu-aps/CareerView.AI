@@ -121,6 +121,7 @@ JWT_SECRET_KEY=your_long_random_jwt_secret
 ACCESS_TOKEN_EXPIRE_MINUTES=1440
 GOOGLE_CLIENT_ID=your_google_oauth_web_client_id.apps.googleusercontent.com
 CORS_ORIGINS=http://localhost:5173
+ADMIN_USER_ID=0
 
 # Email delivery (disabled by default)
 EMAIL_ENABLED=false
@@ -136,6 +137,8 @@ RAZORPAY_WEBHOOK_SECRET=
 ```
 
 **Important:** Never commit your `.env` file or expose your API keys publicly.
+
+To grant unlimited interview and resume-analysis usage to one account, set `ADMIN_USER_ID` to that account's numeric user ID. Retrieve it from the authenticated `GET /api/v1/auth/me` response, then set the same variable in the backend deployment environment and redeploy. The default value `0` grants no admin access.
 
 The backend requires `DATABASE_URL` and `GOOGLE_API_KEY`. Murf credentials are required for voice transcription and speech generation. EmailJS credentials are only needed when `EMAIL_ENABLED=true`. Razorpay credentials enable checkout; use your test-mode API keys until you are ready to accept live payments.
 
