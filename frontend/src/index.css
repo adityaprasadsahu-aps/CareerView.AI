@@ -1810,13 +1810,16 @@ html {
   font-size: 0.72rem;
 }
 
-.footer-brand a[href^="mailto:"] {
+.footer-brand a[href^="mailto:"],
+.footer-brand a.footer-external-link {
   color: #cbd5e1;
   text-decoration: none;
 }
 
 .footer-brand a[href^="mailto:"]:hover,
-.footer-brand a[href^="mailto:"]:focus-visible {
+.footer-brand a[href^="mailto:"]:focus-visible,
+.footer-brand a.footer-external-link:hover,
+.footer-brand a.footer-external-link:focus-visible {
   color: #fff;
   text-decoration: underline;
 }

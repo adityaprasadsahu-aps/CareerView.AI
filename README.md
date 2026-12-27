@@ -4,7 +4,10 @@
 <p align="center">An AI-powered career prep platform for resume feedback and realistic mock interviews.</p>
 <p align="center">
   <a href="https://career-view-ai.vercel.app">Open the live app</a> ·
-  <a href="mailto:adityasaahu@gmail.com">Contact</a>
+  <a href="mailto:rajibmaharana8200@gmail.com">Contact: rajibmaharana8200@gmail.com</a>
+</p>
+<p align="center">
+  <a href="https://github.com/adityaprasadsahu-aps/CareerView.AI">GitHub: adityaprasadsahu-aps/CareerView.AI</a>
 </p>
 <p align="center">
   <kbd>React</kbd> <kbd>FastAPI</kbd> <kbd>Google Gemini</kbd>
@@ -71,8 +74,8 @@ Sign in to track usage. The optional Razorpay checkout offers a package of **3 i
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/adityaprasadsahu-aps/CareerSync.git
-cd CareerSync
+git clone https://github.com/adityaprasadsahu-aps/CareerView.AI.git
+cd CareerView.AI
 ```
 
 ### 2. Backend Setup
@@ -234,7 +237,7 @@ This architecture allows users to interact with the AI interviewer through both 
 ## Project Structure
 
 ```text
-CareerSync/
+CareerView.AI/
 ├── backend/
 │   ├── app/
 │   │   ├── api/v1/endpoints/

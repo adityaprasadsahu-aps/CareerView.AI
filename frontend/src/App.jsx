@@ -14,7 +14,17 @@ const Footer = () => (
             <div className="footer-brand">
                 <Link to="/" className="footer-logo">CareerPrep<span>.AI</span></Link>
                 <p>AI-Powered Career Intelligence.</p>
-                <p>Contact email: <a href="mailto:adityasaahu@gmail.com">adityasaahu@gmail.com</a></p>
+                <p>Contact email: <a href="mailto:rajibmaharana8200@gmail.com">rajibmaharana8200@gmail.com</a></p>
+                <p>
+                    GitHub: <a
+                        className="footer-external-link"
+                        href="https://github.com/adityaprasadsahu-aps/CareerView.AI"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        adityaprasadsahu-aps/CareerView.AI
+                    </a>
+                </p>
             </div>
             <nav className="footer-links" aria-label="Footer navigation">
                 <Link to="/#pricing">Pricing</Link>
