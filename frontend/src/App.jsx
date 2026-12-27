@@ -19,7 +19,6 @@ const Footer = () => (
                 <Link to="/#pricing">Pricing</Link>
                 <Link to="/resume">Resume Analyzer</Link>
                 <Link to="/interview">AI Interview</Link>
-                <a href="https://github.com/adityaprasadsahu-aps/CareerView.AI" target="_blank" rel="noopener noreferrer">GitHub</a>
             </nav>
             <p className="footer-copy">&copy; {new Date().getFullYear()} CareerPrep.AI</p>
         </div>
@@ -65,7 +64,6 @@ const AppShell = ({ theme }) => {
                     </button>
                     <nav className={`site-nav ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
                         <Link to="/#pricing">Pricing</Link>
-                        <a href="https://github.com/adityaprasadsahu-aps/CareerView.AI" target="_blank" rel="noopener noreferrer">GitHub</a>
                         <Link to="/resume">Resume</Link>
                         <Link to="/interview">Interview</Link>
                         <div className="account-menu" ref={accountRef}>
