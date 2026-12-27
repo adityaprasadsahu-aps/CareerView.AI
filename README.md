@@ -1,30 +1,34 @@
-# CareerPrep.AI: AI-Powered Career Intelligence
+# CareerPrep.AI
 
-> **Optimize your resume and prepare for interviews with AI-powered assistance.**
-
-CareerPrep.AI is a full-stack AI-powered career assistant designed to simplify resume analysis and interview preparation. It combines Google's **Gemini LLM** with an interactive AI mock interviewer supporting both text and voice communication.
-
-The platform helps users improve their resumes and practice technical interviews in a realistic environment.
+<p align="center"><strong>Build a stronger resume. Practice with an AI interviewer.</strong></p>
+<p align="center">An AI-powered career prep platform for resume feedback and realistic mock interviews.</p>
+<p align="center">
+  <a href="https://career-view-ai.vercel.app">Open the live app</a> ·
+  <a href="mailto:adityasaahu@gmail.com">Contact</a>
+</p>
+<p align="center">
+  <kbd>React</kbd> <kbd>FastAPI</kbd> <kbd>Google Gemini</kbd>
+  <kbd>PostgreSQL</kbd> <kbd>Murf AI</kbd>
+</p>
 
 ---
 
-## Features
+## What you can do
 
-### 1. AI Resume Analyzer
+### Resume analysis
 - **ATS Scoring:** Upload a PDF resume and evaluate its compatibility with a target job role or job description.
 - **Detailed Feedback:** Receive AI-generated suggestions about missing keywords, formatting issues, and areas for improvement.
 - **Resume Insights:** Identify strengths and weaknesses to improve resume structure and keyword alignment.
 
-### 2. AI Mock Interviewer
+### Mock interviews
 - **AI-Powered Interviewer:** Interact with an AI interviewer named Aria, powered by Google's Gemini LLM.
 - **Resume-Informed Questions:** Upload a PDF resume so questions can cover its skills, tools, projects, and experience alongside your selected role and difficulty.
 - **Text Interview Mode:** Practice interviews through a conversational text-based interface.
-- **Voice Interview Mode:** Communicate with the AI interviewer using your microphone.
-- **Speech Recognition:** Transcribes recorded answers with Murf Finch-Indic.
-- **AI Voice Responses:** Uses Murf AI Text-to-Speech to generate spoken responses from the interviewer.
-- **Real-Time Communication:** Uses FastAPI WebSockets to exchange interview messages.
-- **Session History:** Stores interview conversations and extracted resume text in PostgreSQL for session context.
+- **Voice Interview Mode:** Answer through your microphone, review transcriptions, and hear the interviewer respond.
 - **Final Interview Report:** On ending an interview, sends the saved transcript to Gemini in a separate call and displays a comprehensive assessment.
+
+### Accounts and credits
+Sign in to track usage. The optional Razorpay checkout offers a package of **3 interviews and 2 resume analyses for ₹40**.
 
 ---
 
@@ -52,9 +56,10 @@ The platform helps users improve their resumes and practice technical interviews
 
 ---
 
-## Getting Started
+<details>
+<summary><strong>Run CareerPrep.AI locally</strong></summary>
 
-Follow these instructions to run CareerPrep.AI locally.
+<br>
 
 ### Prerequisites
 - Python 3.10+ (use a Python version compatible with the installed dependencies).
@@ -66,8 +71,8 @@ Follow these instructions to run CareerPrep.AI locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/adityaprasadsahu-aps/CareerView.AI.git
-cd CareerView.AI
+git clone https://github.com/adityaprasadsahu-aps/CareerSync.git
+cd CareerSync
 ```
 
 ### 2. Backend Setup
@@ -203,6 +208,8 @@ VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
 ```
 
+</details>
+
 ---
 
 ## Voice Interview Architecture
@@ -227,46 +234,22 @@ This architecture allows users to interact with the AI interviewer through both 
 ## Project Structure
 
 ```text
-CareerView.AI/
-│
+CareerSync/
 ├── backend/
 │   ├── app/
-│   │   ├── api/
-│   │   │   └── v1/
-│   │   │       └── endpoints/
-│   │   │           ├── resume.py
-│   │   │           ├── interview.py
-│   │   │           └── voice_interview.py
+│   │   ├── api/v1/endpoints/
 │   │   ├── core/
 │   │   ├── models/
-│   │   ├── services/
-│   │   │   ├── interview_service.py
-│   │   │   └── voice_service.py
-│   │   └── main.py
-│   ├── requirements.txt
-│   └── .env
-│
+│   │   └── services/
+│   └── requirements.txt
 ├── frontend/
 │   ├── src/
+│   │   ├── components/
 │   │   ├── pages/
-│   │   │   ├── InterviewPrep.jsx
-│   │   │   └── ResumeAnalyzer.jsx
-│   │   ├── services/
-│   │   │   └── api.js
-│   │   └── App.jsx
+│   │   └── services/
 │   └── package.json
-│
 └── README.md
 ```
-
----
-
-## Future Enhancements
-
-- Advanced interview performance analytics.
-- Personalized interview feedback and improvement recommendations.
-- More natural voice interactions and expanded browser compatibility.
-- Deployment with secure HTTPS and WebSocket support.
 
 ---
 

@@ -14,6 +14,7 @@ const Footer = () => (
             <div className="footer-brand">
                 <Link to="/" className="footer-logo">CareerPrep<span>.AI</span></Link>
                 <p>AI-Powered Career Intelligence.</p>
+                <p>Contact email: <a href="mailto:adityasaahu@gmail.com">adityasaahu@gmail.com</a></p>
             </div>
             <nav className="footer-links" aria-label="Footer navigation">
                 <Link to="/#pricing">Pricing</Link>
