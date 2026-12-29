@@ -697,6 +697,13 @@ h1 {
   cursor: not-allowed;
 }
 
+.google-free-use-note {
+  margin: 8px 0 0;
+  color: var(--primary);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
 .auth-helper-text {
   font-size: 0.78rem;
   color: var(--text-muted);

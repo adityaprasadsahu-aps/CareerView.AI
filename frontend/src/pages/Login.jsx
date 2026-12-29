@@ -267,6 +267,9 @@ const Login = ({ theme }) => {
                             </span>
                         </button>
                     )}
+                    <p className="google-free-use-note">
+                        Get 1 shared free use with Google sign-in
+                    </p>
                 </div>
 
                 <div className="auth-divider">
