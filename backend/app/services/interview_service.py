@@ -159,6 +159,8 @@ YOUR RESPONSIBILITIES:
 
 RESPONSE FORMAT:
 
+Use plain text for mathematical notation. Write K and O(n log n); do not use LaTeX dollar delimiters.
+
 WHEN INTERVIEW STATUS IS ONGOING:
 
 [Ask the next technical question.]

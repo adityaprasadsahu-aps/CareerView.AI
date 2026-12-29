@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import ReactMarkdown from 'react-markdown';
 import {
     startInterview,
     sendChatMessage,
@@ -8,6 +9,11 @@ import {
 } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import BillingPanel from '../components/BillingPanel';
+
+const stripMathDelimiters = (text) =>
+    text.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g, (_, displayMath, inlineMath) => (
+        displayMath || inlineMath
+    ));
 
 const POPULAR_ROLES = [
     "Software Engineer",
@@ -726,8 +732,14 @@ const InterviewPrep = () => {
                                         }}>
                                             {msg.sender === 'user' ? 'You' : 'AI Interviewer'}
                                         </div>
-                                        <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.6', fontSize: '0.95rem' }}>
-                                            {msg.text}
+                                        <div className="chat-message-content" style={{ lineHeight: '1.6', fontSize: '0.95rem' }}>
+                                            {msg.sender === 'ai'
+                                                ? (
+                                                    <ReactMarkdown>
+                                                        {stripMathDelimiters(msg.text)}
+                                                    </ReactMarkdown>
+                                                )
+                                                : msg.text}
                                         </div>
                                     </div>
                                 </div>
