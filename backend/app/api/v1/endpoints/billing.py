@@ -133,6 +133,7 @@ def get_usage(
             settings.RAZORPAY_KEY_ID.strip()
             and settings.RAZORPAY_KEY_SECRET.strip()
         ),
+        user=current_user,
         is_admin=is_admin_user_id(current_user.id),
     )
 
@@ -302,7 +303,10 @@ def verify_payment(
         return {
             "status": "paid",
             "usage": serialize_usage(
-                account, True, is_admin=is_admin_user_id(current_user.id)
+                account,
+                True,
+                user=current_user,
+                is_admin=is_admin_user_id(current_user.id),
             ),
         }
 
@@ -313,7 +317,10 @@ def verify_payment(
         return {
             "status": "paid",
             "usage": serialize_usage(
-                account, True, is_admin=is_admin_user_id(current_user.id)
+                account,
+                True,
+                user=current_user,
+                is_admin=is_admin_user_id(current_user.id),
             ),
         }
 
@@ -353,6 +360,9 @@ def verify_payment(
     return {
         "status": "paid",
         "usage": serialize_usage(
-            account, True, is_admin=is_admin_user_id(current_user.id)
+            account,
+            True,
+            user=current_user,
+            is_admin=is_admin_user_id(current_user.id),
         ),
     }

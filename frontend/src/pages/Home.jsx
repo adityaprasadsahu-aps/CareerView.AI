@@ -40,8 +40,8 @@ const Home = () => {
                             <a className="landing-button secondary" href="#how-it-works">See How It Works</a>
                         </div>
                         <p className="trial-note">
-                            <strong>Try for free:</strong> Choose one — Resume Analysis or AI Interview.
-                            The shared free credit is used only once.
+                            <strong>Google sign-in includes one free use:</strong> Choose Resume Analysis or AI Interview.
+                            Email/password accounts can purchase a package.
                         </p>
                     </div>
 

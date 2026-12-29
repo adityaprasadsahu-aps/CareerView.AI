@@ -27,6 +27,10 @@ def is_admin_user_id(user_id: int) -> bool:
     return settings.ADMIN_USER_ID > 0 and user_id == settings.ADMIN_USER_ID
 
 
+def has_google_login(user: User) -> bool:
+    return user.auth_provider in {"google", "both"}
+
+
 def get_or_create_billing_account(db: Session, user_id: int) -> BillingAccount:
     db.query(User).filter(User.id == user_id).with_for_update().one()
     account = (
@@ -45,10 +49,15 @@ def get_or_create_billing_account(db: Session, user_id: int) -> BillingAccount:
 def serialize_usage(
     account: BillingAccount,
     checkout_enabled: bool,
+    user: User,
     is_admin: bool = False,
 ) -> dict:
     return {
-        "free_uses_remaining": max(0, FREE_USES - account.free_uses_used),
+        "free_uses_remaining": (
+            max(0, FREE_USES - account.free_uses_used)
+            if has_google_login(user)
+            else 0
+        ),
         "interview_credits": account.interview_credits,
         "resume_credits": account.resume_credits,
         "checkout_enabled": checkout_enabled,
@@ -61,12 +70,12 @@ def serialize_usage(
     }
 
 
-def reserve_usage(db: Session, user_id: int, feature: Feature) -> UsageReservation:
-    if is_admin_user_id(user_id):
+def reserve_usage(db: Session, user: User, feature: Feature) -> UsageReservation:
+    if is_admin_user_id(user.id):
         return UsageReservation(feature=feature, source="admin")
 
-    account = get_or_create_billing_account(db, user_id)
-    if account.free_uses_used < FREE_USES:
+    account = get_or_create_billing_account(db, user.id)
+    if has_google_login(user) and account.free_uses_used < FREE_USES:
         account.free_uses_used += 1
         reservation = UsageReservation(feature=feature, source="free")
     elif feature == "interview" and account.interview_credits > 0:
@@ -79,7 +88,7 @@ def reserve_usage(db: Session, user_id: int, feature: Feature) -> UsageReservati
         raise HTTPException(
             status_code=status.HTTP_402_PAYMENT_REQUIRED,
             detail=(
-                "Your free use is exhausted. Purchase the ₹40 package "
+                "No free use is available. Purchase the ₹40 package "
                 "for 3 interviews and 2 resume analyses to continue."
             ),
         )

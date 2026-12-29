@@ -110,7 +110,7 @@ const ResumeAnalyzer = () => {
         <span className="step-number">USAGE &amp; CREDITS</span>
         <h2 className="step-title serif-title">Your CareerPrep.AI package</h2>
         <p style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
-            1 shared free use remaining · 0 interview credits · 0 resume analysis credits
+            Sign in with Google to get 1 shared free use. Email/password accounts do not receive a free use.
         </p>
         <p style={{ color: 'var(--text-muted)', marginTop: '8px', lineHeight: 1.7 }}>
             One-time package: 3 interviews + 2 resume analyses for ₹40.

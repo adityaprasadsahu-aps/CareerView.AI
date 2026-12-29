@@ -152,7 +152,7 @@ The backend requires `DATABASE_URL` and `GOOGLE_API_KEY`. Murf credentials are r
 
 ### Razorpay package
 
-Signed-in users get **1 free use total**, shared between resume analyses and interview starts. After that is used, the one-time **₹40** package adds **3 interview starts and 2 resume analyses**. The backend enforces usage and verifies payment signatures and captured payment details before granting credits.
+Accounts with Google sign-in linked get **1 free use total**, shared between resume analyses and interview starts. Accounts without Google sign-in linked do not receive a free use. After the Google free use is spent, the one-time **₹40** package adds **3 interview starts and 2 resume analyses**. The backend enforces usage and verifies payment signatures and captured payment details before granting credits.
 
 Configure `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `backend/.env`. For reliable credit fulfillment when a user closes checkout before returning to the app, configure a Razorpay webhook for the `payment.captured` event at:
 

@@ -48,7 +48,7 @@ async def start_interview(
             detail="Could not extract readable text from the PDF resume."
         )
 
-    reservation = reserve_usage(db, current_user.id, "interview")
+    reservation = reserve_usage(db, current_user, "interview")
 
     try:
         # Create empty session

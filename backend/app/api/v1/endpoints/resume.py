@@ -40,7 +40,7 @@ async def analyze_resume(
         print(f"DEBUG: Error extracting text: {str(e)}")
         raise HTTPException(status_code=500, detail=f"PDF extraction failed: {str(e)}")
     
-    reservation = reserve_usage(db, current_user.id, "resume")
+    reservation = reserve_usage(db, current_user, "resume")
 
     # 3. Analyze
     try:

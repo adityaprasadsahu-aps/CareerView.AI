@@ -116,7 +116,9 @@ const BillingPanel = () => {
                     ) : (
                         <>
                             <p style={{ color: 'var(--text-muted)', lineHeight: 1.7 }}>
-                                {usage.free_uses_remaining} shared free use{usage.free_uses_remaining === 1 ? '' : 's'} remaining
+                                {user?.auth_provider === 'local'
+                                    ? 'Email/password accounts do not receive a free use'
+                                    : `${usage.free_uses_remaining} shared free use${usage.free_uses_remaining === 1 ? '' : 's'} remaining`}
                                 {' · '}{usage.interview_credits} interview credits
                                 {' · '}{usage.resume_credits} resume analysis credits
                             </p>
